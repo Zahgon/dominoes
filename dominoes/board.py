@@ -40,22 +40,14 @@ class Board:
         :return: the outward-facing value on the left end of the board
         :raises EmptyBoardException: if the board is empty
         '''
-        try:
-            return self.board[0].first
-        except IndexError:
-            raise dominoes.EmptyBoardException('Cannot retrieve the left end of'
-                                               ' the board because it is empty!')
+        pass
 
     def right_end(self):
         '''
         :return: the outward-facing value on the right end of the board
         :raises EmptyBoardException: if the board is empty
         '''
-        try:
-            return self.board[-1].second
-        except IndexError:
-            raise dominoes.EmptyBoardException('Cannot retrieve the right end of'
-                                               ' the board because it is empty!')
+        pass
 
     def _add_left(self, d):
         '''
@@ -65,17 +57,7 @@ class Board:
         :return: None
         :raises EndsMismatchException: if the values do not match
         '''
-        if not self:
-            self.board.append(d)
-        elif d.first == self.left_end():
-            self.board.appendleft(d.inverted())
-        elif d.second == self.left_end():
-            self.board.appendleft(d)
-        else:
-            raise dominoes.EndsMismatchException(
-                '{} cannot be added to the left of'
-                ' the board - values do not match!'.format(d)
-            )
+        pass
 
     def _add_right(self, d):
         '''
@@ -85,17 +67,7 @@ class Board:
         :return: None
         :raises EndsMismatchException: if the values do not match
         '''
-        if not self:
-            self.board.append(d)
-        elif d.first == self.right_end():
-            self.board.append(d)
-        elif d.second == self.right_end():
-            self.board.append(d.inverted())
-        else:
-            raise dominoes.EndsMismatchException(
-                '{} cannot be added to the right of'
-                ' the board - values do not match!'.format(d)
-            )
+        pass
 
     def add(self, d, left):
         '''
@@ -107,10 +79,7 @@ class Board:
         :return: None
         :raises EndsMismatchException: if the values do not match
         '''
-        if left:
-            self._add_left(d)
-        else:
-            self._add_right(d)
+        pass
 
     def __eq__(self, other):
         if not isinstance(other, type(self)):

@@ -40,7 +40,7 @@ def identity(game):
     :param Game game: game to play
     :return: None
     '''
-    return
+    pass
 
 class counter:
     '''
@@ -75,7 +75,7 @@ def random(game):
     :param Game game: game to play
     :return: None
     '''
-    game.valid_moves = tuple(sorted(game.valid_moves, key=lambda _: rand.random()))
+    pass
 
 def reverse(game):
     '''
@@ -84,7 +84,7 @@ def reverse(game):
     :param Game game: game to play
     :return: None
     '''
-    game.valid_moves = tuple(reversed(game.valid_moves))
+    pass
 
 def bota_gorda(game):
     '''
@@ -93,7 +93,7 @@ def bota_gorda(game):
     :param Game game: game to play
     :return: None
     '''
-    game.valid_moves = tuple(sorted(game.valid_moves, key=lambda m: -(m[0].first + m[0].second)))
+    pass
 
 def double(game):
     '''
@@ -102,7 +102,7 @@ def double(game):
     :param Game game: game to play
     :return: None
     '''
-    game.valid_moves = tuple(sorted(game.valid_moves, key=lambda m: m[0].first != m[0].second))
+    pass
 
 class omniscient:
     '''

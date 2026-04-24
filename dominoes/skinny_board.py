@@ -46,36 +46,21 @@ class SkinnyBoard:
         :param Board board: board to represent
         :return: SkinnyBoard to represent the given Board
         '''
-        if len(board):
-            left = board.left_end()
-            right = board.right_end()
-        else:
-            left = None
-            right = None
-
-        return cls(left, right, len(board))
+        pass
 
     def left_end(self):
         '''
         :return: the outward-facing value on the left end of the board
         :raises EmptyBoardException: if the board is empty
         '''
-        if not self:
-            raise dominoes.EmptyBoardException('Cannot retrieve the left end of'
-                                               ' the board because it is empty!')
-
-        return self._left
+        pass
 
     def right_end(self):
         '''
         :return: the outward-facing value on the right end of the board
         :raises EmptyBoardException: if the board is empty
         '''
-        if not self:
-            raise dominoes.EmptyBoardException('Cannot retrieve the right end of'
-                                               ' the board because it is empty!')
-
-        return self._right
+        pass
 
     def _add_left(self, d):
         '''
@@ -85,20 +70,7 @@ class SkinnyBoard:
         :return: None
         :raises EndsMismatchException: if the values do not match
         '''
-        if not self:
-            self._left = d.first
-            self._right = d.second
-        elif d.second == self.left_end():
-            self._left = d.first
-        elif d.first == self.left_end():
-            self._left = d.second
-        else:
-            raise dominoes.EndsMismatchException(
-                '{} cannot be added to the left of'
-                ' the board - values do not match!'.format(d)
-            )
-
-        self._length += 1
+        pass
 
     def _add_right(self, d):
         '''
@@ -108,20 +80,7 @@ class SkinnyBoard:
         :return: None
         :raises EndsMismatchException: if the values do not match
         '''
-        if not self:
-            self._left = d.first
-            self._right = d.second
-        elif d.first == self.right_end():
-            self._right = d.second
-        elif d.second == self.right_end():
-            self._right = d.first
-        else:
-            raise dominoes.EndsMismatchException(
-                '{} cannot be added to the right of'
-                ' the board - values do not match!'.format(d)
-            )
-
-        self._length += 1
+        pass
 
     def add(self, d, left):
         '''
@@ -133,10 +92,7 @@ class SkinnyBoard:
         :return: None
         :raises EndsMismatchException: if the values do not match
         '''
-        if left:
-            self._add_left(d)
-        else:
-            self._add_right(d)
+        pass
 
     def __eq__(self, other):
         if not isinstance(other, type(self)):

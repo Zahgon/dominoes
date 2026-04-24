@@ -87,7 +87,7 @@ class Series:
         :return: boolean indicating whether either team has
                  reached the target score, thus ending the series
         '''
-        return max(self.scores) >= self.target_score
+        pass
 
     def next_game(self):
         '''
@@ -99,39 +99,7 @@ class Series:
         :raises SeriesOverException: if the series has already ended
         :raises GameInProgressException: if the last game has not yet finished
         '''
-        if self.is_over():
-            raise dominoes.SeriesOverException(
-                'Cannot start a new game - series ended with a score of {} to {}'.format(*self.scores)
-            )
-
-        result = self.games[-1].result
-        if result is None:
-            raise dominoes.GameInProgressException(
-                'Cannot start a new game - the latest one has not finished!'
-            )
-
-        # update each team's score with the points from the previous game
-        if result.points >= 0:
-            self.scores[0] += result.points
-        else:
-            self.scores[1] -= result.points
-
-        # return None if the series is now over
-        if self.is_over():
-            return
-
-        # determine the starting player for the next game
-        if result.won or pow(-1, result.player) * result.points > 0:
-            starting_player = result.player
-        elif not result.points:
-            starting_player = self.games[-1].starting_player
-        else: # pow(-1, result.player) * result.points < 0
-            starting_player = dominoes.game.next_player(result.player)
-
-        # start the next game
-        self.games.append(dominoes.Game.new(starting_player=starting_player))
-
-        return self.games[-1]
+        pass
 
     def __str__(self):
         string_list = ['Series to {} points:'.format(self.target_score)]

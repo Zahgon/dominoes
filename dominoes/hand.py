@@ -9,11 +9,7 @@ def contains_value(hand, value):
     :param int value: value to look for in the hand
     :return: bool indicating whether the value was found in the hand
     '''
-    for d in hand:
-        if value in d:
-            return True
-
-    return False
+    pass
 
 class Hand(collections.abc.Sequence):
     '''
@@ -51,14 +47,7 @@ class Hand(collections.abc.Sequence):
         :return: the index within the hand of the played domino
         :raises NoSuchDominoException: if the domino is not in the hand
         '''
-        try:
-            i = self._dominoes.index(d)
-        except ValueError:
-            raise dominoes.NoSuchDominoException('Cannot make move -'
-                                                 ' {} is not in hand!'.format(d))
-
-        self._dominoes.pop(i)
-        return i
+        pass
 
     def draw(self, d, i=None):
         '''
@@ -69,10 +58,7 @@ class Hand(collections.abc.Sequence):
                       by default adds to the end of the hand
         :return: None
         '''
-        if i is None:
-            self._dominoes.append(d)
-        else:
-            self._dominoes.insert(i, d)
+        pass
 
     def __getitem__(self, i):
         return self._dominoes[i]

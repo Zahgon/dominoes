@@ -8,10 +8,7 @@ def _randomized_hands():
     :return: 4 hands, obtained by shuffling the 28 dominoes used in
              this variation of the game, and distributing them evenly
     '''
-    all_dominoes = [dominoes.Domino(i, j) for i in range(7) for j in range(i, 7)]
-    random.shuffle(all_dominoes)
-    return [dominoes.Hand(all_dominoes[0:7]), dominoes.Hand(all_dominoes[7:14]),
-            dominoes.Hand(all_dominoes[14:21]), dominoes.Hand(all_dominoes[21:28])]
+    pass
 
 def _validate_player(player):
     '''
@@ -21,11 +18,7 @@ def _validate_player(player):
     :return: None
     :raises NoSuchPlayerException: if the player is invalid
     '''
-    valid_players = range(4)
-    if player not in valid_players:
-        valid_players = ', '.join(str(p) for p in valid_players)
-        raise dominoes.NoSuchPlayerException('{} is not a valid player. Valid players'
-                                             ' are: {}'.format(player, valid_players))
+    pass
 
 def _domino_hand(d, hands):
     '''
@@ -34,11 +27,7 @@ def _domino_hand(d, hands):
     :return: index of the hand that contains the specified domino
     :raises NoSuchDominoException: if no hand contains the specified domino
     '''
-    for i, hand in enumerate(hands):
-        if d in hand:
-            return i
-
-    raise dominoes.NoSuchDominoException('{} is not in any hand!'.format(d))
+    pass
 
 def _remaining_points(hands):
     '''
@@ -46,11 +35,7 @@ def _remaining_points(hands):
     :return: a list indicating the amount of points
              remaining in each of the input hands
     '''
-    points = []
-    for hand in hands:
-        points.append(sum(d.first + d.second for d in hand))
-
-    return points
+    pass
 
 def _validate_hands(hands, missing):
     '''
@@ -64,12 +49,7 @@ def _validate_hands(hands, missing):
     :return: True if no Hand objects contain values that they
              are supposed to be missing; False otherwise
     '''
-    for h, m in zip(hands, missing):
-        for value in m:
-            if dominoes.hand.contains_value(h, value):
-                return False
-
-    return True
+    pass
 
 def _all_possible_partitionings(elements, sizes):
     '''
@@ -82,23 +62,7 @@ def _all_possible_partitionings(elements, sizes):
                        sizes should equal the length of the set of elements.
     :yields: a tuple of tuples, each inner tuple corresponding to a partition.
     '''
-    try:
-        # get the size of the current partition
-        size = sizes[0]
-    except IndexError:
-        # base case: no more sizes left
-        yield ()
-        return
-
-    # don't include the current size in the recursive calls
-    sizes = sizes[1:]
-
-    # iterate over all possible partitions of the current size
-    for partition in itertools.combinations(elements, size):
-        # recursive case: pass down the remaining elements and the remaining sizes
-        for other_partitions in _all_possible_partitionings(elements.difference(partition), sizes):
-            # put results together and yield up
-            yield (partition,) + other_partitions
+    pass
 
 def next_player(player):
     '''
@@ -108,7 +72,7 @@ def next_player(player):
                        next player. Must be 0, 1, 2, or 3.
     :return: the next player
     '''
-    return (player + 1) % 4
+    pass
 
 class Game:
     '''
@@ -250,27 +214,7 @@ class Game:
         :raises NoSuchDominoException: if starting_domino is invalid
         :raises NoSuchPlayerException: if starting_player is invalid
         '''
-        board = dominoes.Board()
-
-        hands = _randomized_hands()
-
-        moves = []
-
-        result = None
-
-        if starting_domino is None:
-            _validate_player(starting_player)
-            valid_moves = tuple((d, True) for d in hands[starting_player])
-            game = cls(board, hands, moves, starting_player,
-                       valid_moves, starting_player, result)
-        else:
-            starting_player = _domino_hand(starting_domino, hands)
-            valid_moves = ((starting_domino, True),)
-            game = cls(board, hands, moves, starting_player,
-                       valid_moves, starting_player, result)
-            game.make_move(*valid_moves[0])
-
-        return game
+        pass
 
     def skinny_board(self):
         '''
@@ -279,26 +223,14 @@ class Game:
 
         :return: None
         '''
-        self.board = dominoes.SkinnyBoard.from_board(self.board)
+        pass
 
     def _update_valid_moves(self):
         '''
         Updates self.valid_moves according to the latest game state.
         Assumes that the board and all hands are non-empty.
         '''
-        left_end = self.board.left_end()
-        right_end = self.board.right_end()
-
-        moves = []
-        for d in self.hands[self.turn]:
-            if left_end in d:
-                moves.append((d, True))
-            # do not double count moves if both of the board's ends have
-            # the same value, and a domino can be placed on both of them
-            if right_end in d and left_end != right_end:
-                moves.append((d, False))
-
-        self.valid_moves = tuple(moves)
+        pass
 
     def make_move(self, d, left):
         '''
@@ -319,58 +251,7 @@ class Game:
         :raises EndsMismatchException: if the domino cannot be placed on
                                        the specified position in the board
         '''
-        if self.result is not None:
-            raise dominoes.GameOverException('Cannot make a move - the game is over!')
-
-        i = self.hands[self.turn].play(d)
-
-        try:
-            self.board.add(d, left)
-        except dominoes.EndsMismatchException as error:
-            # return the domino to the hand if it cannot be placed on the board
-            self.hands[self.turn].draw(d, i)
-
-            raise error
-
-        # record the move
-        self.moves.append((d, left))
-
-        # check if the game ended due to a player running out of dominoes
-        if not self.hands[self.turn]:
-            self.valid_moves = ()
-            self.result = dominoes.Result(
-                self.turn, True, pow(-1, self.turn) * sum(_remaining_points(self.hands))
-            )
-            return self.result
-
-        # advance the turn to the next player with a valid move.
-        # if no player has a valid move, the game is stuck. also,
-        # record all the passes.
-        passes = []
-        stuck = True
-        for _ in self.hands:
-            self.turn = next_player(self.turn)
-            self._update_valid_moves()
-            if self.valid_moves:
-                self.moves.extend(passes)
-                stuck = False
-                break
-            else:
-                passes.append(None)
-
-        if stuck:
-            player_points = _remaining_points(self.hands)
-            team_points = [player_points[0] + player_points[2],
-                           player_points[1] + player_points[3]]
-
-            if team_points[0] < team_points[1]:
-                self.result = dominoes.Result(self.turn, False, sum(team_points))
-            elif team_points[0] == team_points[1]:
-                self.result = dominoes.Result(self.turn, False, 0)
-            else:
-                self.result = dominoes.Result(self.turn, False, -sum(team_points))
-
-            return self.result
+        pass
 
     def missing_values(self):
         '''
@@ -381,23 +262,7 @@ class Game:
                  values that must be missing from the
                  corresponding player's hand
         '''
-        missing = [set() for _ in self.hands]
-
-        # replay the game from the beginning
-        board = dominoes.SkinnyBoard()
-        player = self.starting_player
-        for move in self.moves:
-            if move is None:
-                # pass - update the missing values
-                missing[player].update([board.left_end(), board.right_end()])
-            else:
-                # not a pass - update the board
-                board.add(*move)
-
-            # move on to the next player
-            player = next_player(player)
-
-        return missing
+        pass
 
     def random_possible_hands(self):
         '''
@@ -408,36 +273,7 @@ class Game:
 
         :return: a list of possible Hand objects, corresponding to each player
         '''
-        # compute values that must be missing from
-        # each hand, to rule out impossible hands
-        missing = self.missing_values()
-
-        # get the dominoes that are in all of the other hands. note that, even
-        # though we are 'looking' at the other hands to get these dominoes, we
-        # are not 'cheating' because these dominoes could also be computed by
-        # subtracting the dominoes that have been played (which are public
-        # knowledge) and the dominoes in the current player's hand from the
-        # initial set of dominoes
-        other_dominoes = [d for p, h in enumerate(self.hands) for d in h if p != self.turn]
-
-        while True:
-            # generator for a shuffled shallow copy of other_dominoes
-            shuffled_dominoes = (d for d in random.sample(other_dominoes, len(other_dominoes)))
-
-            # generate random hands by partitioning the shuffled dominoes according
-            # to how many dominoes need to be in each of the other hands. since we
-            # know the current player's hand, we just use a shallow copy of it
-            hands = []
-            for player, hand in enumerate(self.hands):
-                if player != self.turn:
-                    hand = [next(shuffled_dominoes) for _ in hand]
-                hands.append(dominoes.Hand(hand))
-
-            # only return the hands if they are possible, according to the values we
-            # know to be missing from each hand. if the hands are not possible, try
-            # generating random hands again
-            if _validate_hands(hands, missing):
-                return hands
+        pass
 
     def all_possible_hands(self):
         '''
@@ -448,40 +284,7 @@ class Game:
 
         :yields: a list of possible Hand objects, corresponding to each player
         '''
-        # compute values that must be missing from
-        # each hand, to rule out impossible hands
-        missing = self.missing_values()
-
-        # get the dominoes that are in all of the other hands. note that, even
-        # though we are 'looking' at the other hands to get these dominoes, we
-        # are not 'cheating' because these dominoes could also be computed by
-        # subtracting the dominoes that have been played (which are public
-        # knowledge) and the dominoes in the current player's hand from the
-        # initial set of dominoes
-        other_dominoes = {d for p, h in enumerate(self.hands) for d in h if p != self.turn}
-
-        # get the lengths of all the other hands, so
-        # that we know how many dominoes to place in each
-        other_hand_lengths = [len(h) for p, h in enumerate(self.hands) if p != self.turn]
-
-        # iterate over all possible hands that the other players might have
-        for possible_hands in _all_possible_partitionings(other_dominoes, other_hand_lengths):
-            # given possible hands for all players, this is a generator for
-            # tuples containing the dominoes that are in the other players' hands
-            possible_hands = (h for h in possible_hands)
-
-            # build a list containing possible hands for all players. since we
-            # know the current player's hand, we just use a shallow copy of it
-            hands = []
-            for player, hand in enumerate(self.hands):
-                if player != self.turn:
-                    hand = next(possible_hands)
-                hands.append(dominoes.Hand(hand))
-
-            # only yield the hands if they are possible, according
-            # to the values we know to be missing from each hand
-            if _validate_hands(hands, missing):
-                yield hands
+        pass
 
     def __eq__(self, other):
         if not isinstance(other, type(self)):

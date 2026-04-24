@@ -36,7 +36,7 @@ class Domino(DominoBase):
         '''
         :return: a new Domino, with the same values, but in inverted positions
         '''
-        return Domino(self.second, self.first)
+        pass
 
     def __str__(self):
         return '[{}|{}]'.format(self.first, self.second)
